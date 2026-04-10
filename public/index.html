@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Four Seasons HVAC | Elite Climate Engineering & Comfort Mastery</title>
+<script src="/core-styles.js"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Manrope:wght@200..800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#d2e4ff",
+                    "on-surface": "#d7e3fc",
+                    "surface-variant": "#2a3548",
+                    "on-tertiary-fixed": "#001e2e",
+                    "tertiary-container": "#6097bc",
+                    "on-secondary-container": "#a0badf",
+                    "outline": "#8b919d",
+                    "on-primary-container": "#002b4f",
+                    "surface-container": "#142032",
+                    "primary": "#a1c9ff",
+                    "background": "#071325",
+                    "on-background": "#d7e3fc",
+                    "primary-container": "#4494e7",
+                    "secondary-container": "#314a6a",
+                    "surface-container-low": "#101c2e",
+                    "surface-bright": "#2e394d",
+                    "outline-variant": "#414751",
+                    "surface-container-high": "#1f2a3d",
+                    "surface": "#071325",
+                    "surface-container-highest": "#2a3548",
+                    "surface-container-lowest": "#030e20",
+                    "on-surface-variant": "#c0c7d3"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk", "sans-serif"],
+                    "body": ["Manrope", "sans-serif"],
+                    "label": ["Manrope", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        body { font-family: 'Manrope', sans-serif; background-color: #071325; color: #d7e3fc; }
+        h1, h2, h3, .font-headline { font-family: 'Space Grotesk', sans-serif; }
+        .arctic-gradient { background: linear-gradient(135deg, #a1c9ff 0%, #4494e7 100%); }
+        .glass-header { background: rgba(7, 19, 37, 0.8); backdrop-filter: blur(20px); }
+        .arctic-glow:hover { box-shadow: 0 0 40px rgba(161, 201, 255, 0.06); }
+        
+        /* Modal styles */
+        .modal { display: none; opacity: 0; transition: opacity 0.3s; }
+        .modal.active { display: flex; opacity: 1; }
+        
+        /* Fixed Input Styles (Black Text on White) */
+        .input-ghost {
+            background: #ffffff; border: 1px solid #414751; color: #000000; 
+            padding: 0.75rem 1rem; border-radius: 0.5rem; font-family: 'Manrope', sans-serif; 
+            transition: all 0.3s; width: 100%; box-sizing: border-box;
+        }
+        .input-ghost:focus { outline: none; border-color: #a1c9ff; box-shadow: 0 0 0 4px rgba(161,201,255,0.2); }
+        .input-ghost::placeholder { color: #6b7280; }
+        select.input-ghost option { background: #ffffff; color: #000000; }
+
+        /* Unlimited Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 40px rgba(161,201,255,0.1); transform: scale(1); }
+            50% { box-shadow: 0 0 80px rgba(161,201,255,0.3); transform: scale(1.02); }
+            100% { box-shadow: 0 0 40px rgba(161,201,255,0.1); transform: scale(1); }
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+        .bg-animated-gradient {
+            background: linear-gradient(270deg, #a1c9ff, #4494e7, #071325, #a1c9ff);
+            background-size: 400% 400%;
+            animation: gradient-shift 10s ease infinite;
+        }
+
+        /* Scroll Animations */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        .slide-right { opacity: 0; transform: translateX(-40px); transition: all 0.8s ease-out; }
+        .slide-right.active { opacity: 1; transform: translateX(0); }
+        
+        .draw-line { width: 0 !important; transition: width 1.5s ease-out; }
+        .draw-line.active { width: 100% !important; }
+        
+        .spin-icon { transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .spin-icon.active { transform: rotate(360deg); }
+    </style>
+</head>
+<body class="selection:bg-primary-container selection:text-white relative">
+
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 glass-header shadow-[0_0_40px_rgba(55,138,221,0.06)]">
+<div class="flex justify-between items-center px-8 py-4 max-w-full">
+<div class="text-2xl font-bold tracking-tighter text-white uppercase font-headline">FOUR SEASONS HVAC</div>
+<div class="hidden md:flex gap-10 items-center">
+<a class="font-headline tracking-tight text-white hover:text-blue-400 transition-colors" href="#">Home</a>
+<a class="font-headline tracking-tight text-slate-400 hover:text-white transition-colors" href="#about">Legacy</a>
+<a class="font-headline tracking-tight text-slate-400 hover:text-white transition-colors" href="#services">Services</a>
+<a class="font-headline tracking-tight text-slate-400 hover:text-white transition-colors" href="#products">Quality</a>
+<a class="font-headline tracking-tight text-slate-400 hover:text-white transition-colors cursor-pointer" onclick="openModal('contact-modal')">Contact</a>
+<a class="font-headline tracking-tight text-slate-400 hover:text-white transition-colors" href="/admin.html">Admin</a>
+</div>
+<div class="flex items-center gap-6">
+<a class="hidden md:block arctic-gradient text-on-primary-container px-6 py-2.5 rounded-full font-label text-sm font-bold active:scale-95 duration-200 uppercase tracking-widest" href="tel:5029576789">Call Now</a>
+<button class="md:hidden text-white"><span class="material-symbols-outlined" data-icon="menu">menu</span></button>
+</div>
+</div>
+</nav>
+
+<main>
+<!-- Hero Section -->
+<header class="relative pt-40 pb-32 px-8 overflow-hidden min-h-[90vh] flex items-center">
+<!-- WebGL Background Canvas -->
+<canvas id="webgl-hero" class="absolute inset-0 w-full h-full object-cover z-0 mix-blend-screen opacity-50"></canvas>
+<!-- Ambient Glows -->
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 blur-[120px] rounded-full animate-pulse-glow z-0"></div>
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/10 blur-[120px] rounded-full animate-pulse-glow z-0" style="animation-delay: 1.5s;"></div>
+
+<div class="max-w-7xl mx-auto relative z-10 w-full flex flex-col md:flex-row items-center justify-between gap-12">
+    <div class="md:w-1/2 reveal">
+        <span class="text-primary font-headline font-bold text-sm tracking-[0.2em] uppercase mb-4 block animate-float" style="animation-duration: 8s;">Elite Climate Engineering & Comfort</span>
+        <h1 class="text-6xl md:text-8xl font-extrabold text-white mb-6 tracking-tighter leading-[0.9] font-headline">
+            Four Seasons.<br>One <span class="text-transparent bg-clip-text bg-animated-gradient italic pr-4">Standard</span>
+        </h1>
+        <p class="text-on-surface-variant text-lg mb-8 max-w-lg leading-relaxed mix-blend-screen p-2 rounded">
+            Shepherdsville’s definitive choice for professional HVAC installation and emergency repair. Uncompromising reliability for every season of your life.
+        </p>
+        <div class="flex flex-wrap gap-4">
+            <button onclick="openModal('booking-modal')" class="arctic-gradient text-on-primary-container px-8 py-4 rounded-full font-label font-bold tracking-widest uppercase hover:brightness-110 active:scale-95 duration-200 shadow-[0_0_20px_rgba(161,201,255,0.3)]">
+                Book Elite Service
+            </button>
+            <button onclick="openModal('contact-modal')" class="bg-transparent border border-primary/30 hover:bg-secondary-container/20 text-white px-8 py-4 rounded-full font-label font-bold active:scale-95 duration-200 uppercase tracking-widest transition-all">
+                Request Quote
+            </button>
+        </div>
+    </div>
+    
+    <div class="md:w-1/2 relative flex justify-center py-10 reveal" style="animation-delay: 0.2s;">
+        <!-- Interactive Animated Thermostat & Badge -->
+        <div class="relative w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] flex items-center justify-center animate-float scale-90 sm:scale-100 origin-center">
+            <!-- Rotating Text Ring -->
+            <div class="absolute inset-0 animate-[spin_20s_linear_infinite]" style="opacity: 0.7;">
+                <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible drop-shadow-[0_0_8px_rgba(161,201,255,0.3)]">
+                    <defs>
+                        <path id="circlePath" d="M 50, 50 m -46, 0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0" />
+                    </defs>
+                    <text class="font-headline font-bold uppercase tracking-[0.16em]" font-size="7.5" fill="#a1c9ff">
+                        <textPath href="#circlePath" startOffset="0%">
+                            • ELITE CLIMATE CONTROL • 24/7 EMERGENCY DISPATCH • KENTUCKY'S FINEST • 
+                        </textPath>
+                    </text>
+                </svg>
+            </div>
+            
+            <!-- Glass Thermostat Center -->
+            <div class="relative z-10 w-52 h-52 rounded-full bg-surface-container-high/60 border border-primary/30 backdrop-blur-3xl shadow-[0_0_50px_rgba(161,201,255,0.15)] flex flex-col items-center justify-center cursor-pointer group transition-transform hover:scale-105 duration-500 overflow-hidden arctic-glow">
+                <!-- Inner rotating dash ring -->
+                <div class="absolute inset-3 rounded-full border border-primary/40 border-dashed animate-[spin_30s_linear_infinite_reverse] opacity-50"></div>
+                <!-- Glowing background pulse on hover -->
+                <div class="absolute inset-0 rounded-full bg-primary/0 group-hover:bg-primary/10 transition-colors duration-700 blur-2xl"></div>
+                
+                <span class="text-primary font-headline text-xs font-bold tracking-[0.3em] mb-1 z-10 drop-shadow-md">STABILIZING</span>
+                <div class="flex items-start z-10">
+                    <span id="thermostat-temp" class="text-[5rem] leading-none font-headline font-extrabold text-white tracking-tighter drop-shadow-lg">85</span>
+                    <span class="text-3xl font-headline font-bold text-primary mt-2 drop-shadow-md">°</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</header>
+
+<!-- Stats Bar -->
+<section class="bg-surface-container-low py-12 px-8 border-y border-outline-variant/10 reveal">
+<div class="max-w-7xl mx-auto flex flex-wrap justify-between gap-12">
+<div class="flex flex-col"><span class="text-primary text-4xl font-headline font-bold">20YRS</span><span class="text-on-surface-variant text-xs font-bold tracking-widest uppercase mt-1">Local Experience</span></div>
+<div class="flex flex-col"><span class="text-primary text-4xl font-headline font-bold">EXPERT</span><span class="text-on-surface-variant text-xs font-bold tracking-widest uppercase mt-1">Certified Technicians</span></div>
+<div class="flex flex-col"><span class="text-primary text-4xl font-headline font-bold">1HR</span><span class="text-on-surface-variant text-xs font-bold tracking-widest uppercase mt-1">Emergency Response</span></div>
+<div class="flex flex-col"><span class="text-primary text-4xl font-headline font-bold">ELITE</span><span class="text-on-surface-variant text-xs font-bold tracking-widest uppercase mt-1">HVAC Installation</span></div>
+</div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-32 px-8 bg-surface overflow-hidden">
+<div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16 items-start">
+    <div class="lg:w-1/2 slide-right z-10 pt-4">
+        <span class="text-primary font-headline font-bold text-sm tracking-[0.2em] uppercase mb-4 block">The Four Seasons Legacy</span>
+        <h2 class="text-4xl md:text-5xl font-headline font-bold text-white mb-6 tracking-tight">Kentucky Pride. <span class="text-transparent bg-clip-text bg-animated-gradient italic pr-4">Precision Flow.</span></h2>
+        
+        <p class="text-on-surface-variant text-lg mb-6 leading-relaxed">
+            Headquartered in Shepherdsville, KY, Four Seasons HVAC has been the definitive source for elite climate engineering for nearly two decades. We specialize in the complex installation and maintenance of high-performance HVAC systems.
+        </p>
+        
+        <p class="text-on-surface-variant mb-8 leading-relaxed">
+            Led by Mark, our team is known for technical depth and transparent service. We understand that your home is more than a building—it's an environment. From rapid response to freezing temperatures to the precision installation of twenty-first-century systems, we treat every client like family. We pride ourselves on the integrity of our workmanship and the longevity of the systems we install, ensuring your peace of mind through every season.
+        </p>
+
+        <h3 class="text-2xl font-headline font-bold text-white mb-6 border-b border-outline-variant/30 pb-4">Our Core Competencies</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-6 text-sm text-white font-bold">
+            <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-xl drop-shadow-md">check_circle</span> Superior System Installation</div>
+            <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-xl drop-shadow-md">check_circle</span> Advanced Duct Engineering</div>
+            <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-xl drop-shadow-md">check_circle</span> 1-Hour Emergency Response</div>
+            <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-xl drop-shadow-md">check_circle</span> Detailed System Diagnostics</div>
+            <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-xl drop-shadow-md">check_circle</span> Home Warranty Optimization</div>
+            <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-xl drop-shadow-md">check_circle</span> Shepherdsville Local Experts</div>
+            <div class="flex items-center gap-3 md:col-span-2 border-t border-outline-variant/10 pt-4 mt-2"><span class="material-symbols-outlined text-primary text-xl drop-shadow-md">verified</span> Exceptional Multi-Year Reputation</div>
+        </div>
+    </div>
+    
+    <div class="lg:w-1/2 relative reveal w-full mt-12 lg:mt-0">
+        <!-- New Generated Premium Image -->
+        <div class="w-full h-[650px] rounded-[2rem] bg-surface-container-high overflow-hidden border border-outline-variant/20 shadow-[0_0_80px_rgba(161,201,255,0.06)] relative arctic-glow">
+            <img alt="Elite HVAC Master Technician" class="w-full h-full object-cover mix-blend-screen opacity-90 transition-transform duration-[10s] hover:scale-105" src="/images/hvac_team_hero.png" />
+            <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent opacity-80"></div>
+        </div>
+        
+        <!-- Experience Floating Card -->
+        <div class="absolute bottom-12 -left-6 md:-left-12 bg-surface-container/80 backdrop-blur-xl p-8 rounded-2xl border border-primary/20 shadow-[0_20px_60px_rgba(0,43,79,0.5)] animate-float">
+            <div class="text-6xl font-black text-transparent bg-clip-text bg-animated-gradient font-headline leading-none">20<span class="text-4xl">+</span></div>
+            <div class="text-xs uppercase tracking-[0.2em] text-white font-bold mt-3">Years of Local<br>Mastery</div>
+        </div>
+        
+        <!-- Established Badge -->
+        <div class="absolute -top-6 right-8 bg-surface-container-lowest/90 backdrop-blur-md p-6 rounded-full border border-outline-variant/30 shadow-2xl flex flex-col items-center justify-center w-36 h-36 animate-float" style="animation-duration: 8s; animation-delay: 1.5s;">
+            <span class="text-[0.65rem] uppercase tracking-widest text-on-surface-variant mb-1">Serving</span>
+            <span class="text-3xl font-black text-white font-headline">SHV</span>
+            <span class="text-[0.6rem] font-bold uppercase tracking-[0.2em] text-primary mt-1 text-center leading-tight">Shepherdsville<br>Kentucky</span>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-32 px-8 bg-surface-container-low border-t border-outline-variant/10">
+<div class="max-w-7xl mx-auto mb-20 flex flex-col md:flex-row justify-between items-end gap-8 reveal">
+<div>
+<h2 class="text-5xl font-headline font-bold text-white mb-4 tracking-tight">Technical Prowess</h2>
+<p class="text-on-surface-variant max-w-lg">Providing advanced air solutions for high-performance living environments.</p>
+</div>
+<div class="h-px bg-outline-variant/30 mx-8 hidden md:block draw-line"></div>
+<span class="text-primary font-headline font-bold text-sm tracking-[0.2em] uppercase mb-2">Our Capabilities</span>
+</div>
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="group p-10 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all duration-300 border border-outline-variant/5 arctic-glow">
+<span class="material-symbols-outlined text-primary text-4xl mb-6 block group-hover:scale-110 transition-transform" data-icon="construction">construction</span>
+<h3 class="text-xl font-headline font-bold text-white mb-4">Elite Installation</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">System design and high-efficiency installation for optimal regional performance through all seasons.</p>
+</div>
+<div class="group p-10 rounded-xl bg-surface-container-lowest hover:bg-surface-container-high transition-all duration-300 border border-outline-variant/5 arctic-glow">
+<span class="material-symbols-outlined text-primary text-4xl mb-6 block group-hover:scale-110 transition-transform" data-icon="hvac">hvac</span>
+<h3 class="text-xl font-headline font-bold text-white mb-4">Full Furnace Replacement</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Mark's expert assessment and replacement of outdated systems with high-efficiency modern units.</p>
+</div>
+<div class="group p-10 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all duration-300 border border-outline-variant/5 arctic-glow">
+<span class="material-symbols-outlined text-primary text-4xl mb-6 block group-hover:scale-110 transition-transform" data-icon="electric_bolt">electric_bolt</span>
+<h3 class="text-xl font-headline font-bold text-white mb-4">Emergency Diagnostics</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Rapid identification of failure points during extreme Kentucky weather. Call us for instant resolution.</p>
+</div>
+<div class="group p-10 rounded-xl bg-surface-container-lowest hover:bg-surface-container-high transition-all duration-300 border border-outline-variant/5 arctic-glow">
+<span class="material-symbols-outlined text-primary text-4xl mb-6 block group-hover:scale-110 transition-transform" data-icon="air">air</span>
+<h3 class="text-xl font-headline font-bold text-white mb-4">Air Flow Optimization</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Deep cleaning, return vent relocation, and precision sealing of ducts to optimize indoor comfort.</p>
+</div>
+<div class="group p-10 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all duration-300 border border-outline-variant/5 arctic-glow">
+<span class="material-symbols-outlined text-primary text-4xl mb-6 block group-hover:scale-110 transition-transform" data-icon="verified">verified</span>
+<h3 class="text-xl font-headline font-bold text-white mb-4">Home Warranty Service</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Authorized elite service provider for leading home warranty companies, ensuring professional repairs.</p>
+</div>
+<div class="group p-10 rounded-xl bg-surface-container-lowest hover:bg-surface-container-high transition-all duration-300 border border-outline-variant/5 arctic-glow">
+<span class="material-symbols-outlined text-primary text-4xl mb-6 block group-hover:scale-110 transition-transform" data-icon="schedule">schedule</span>
+<h3 class="text-xl font-headline font-bold text-white mb-4">Maintenance Preservation</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Seasonal calibration and detailed inspections to extend the life cycles of your expensive equipment.</p>
+</div>
+</div>
+</section>
+
+<!-- Review Section -->
+<section id="why-us" class="py-32 px-8 bg-surface-container-lowest border-y border-outline-variant/10">
+<div class="max-w-7xl mx-auto mb-16 reveal">
+    <h2 class="text-5xl font-headline font-bold text-white mb-4 tracking-tight">The Voice of <span class="text-primary italic">Loyalty</span></h2>
+    <p class="text-on-surface-variant">Real experiences from our community in Shepherdsville.</p>
+</div>
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <!-- Testimonial 1 -->
+    <div class="p-8 rounded-2xl bg-surface border border-outline-variant/10 arctic-glow transition-all duration-300 hover:translate-y-[-8px]">
+        <div class="flex text-primary mb-4">
+            <span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+        </div>
+        <p class="text-white mb-6 italic leading-relaxed">"Four seasons came out within the hour when my heating went out today, with temp dropping below freezing tonight. Thank you all so much, my family truly appreciated the hustle."</p>
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-primary border border-primary/20">NW</div>
+            <div>
+                <div class="text-sm font-bold text-white">Nathan Woodward</div>
+                <div class="text-xs text-on-surface-variant">Local Guide</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonial 2 -->
+    <div class="p-8 rounded-2xl bg-surface border border-outline-variant/10 arctic-glow transition-all duration-300 hover:translate-y-[-8px]">
+        <div class="flex text-primary mb-4">
+            <span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+        </div>
+        <p class="text-white mb-6 italic leading-relaxed">"This is a top notch company. Mark came over that evening, checked my system and priced the repair. I just want to give a huge thank you on the install of my new furnace. They treat us like family."</p>
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-primary border border-primary/20">RF</div>
+            <div>
+                <div class="text-sm font-bold text-white">Ron Forgie</div>
+                <div class="text-xs text-on-surface-variant">Verified Client</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonial 3 -->
+    <div class="p-8 rounded-2xl bg-surface border border-outline-variant/10 arctic-glow transition-all duration-300 hover:translate-y-[-8px]">
+        <div class="flex text-primary mb-4">
+            <span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+        </div>
+        <p class="text-white mb-6 italic leading-relaxed">"The crew was exceptional at getting our replacement done and were very professional, kind, and informative. They went above and beyond to ensure quality work at a good value."</p>
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-primary border border-primary/20">JW</div>
+            <div>
+                <div class="text-sm font-bold text-white">Jessica West</div>
+                <div class="text-xs text-on-surface-variant">Estate Customer</div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- Contact/CTA Section -->
+<section id="contact" class="py-32 px-8 bg-surface">
+<div class="max-w-7xl mx-auto bg-surface-container-lowest rounded-3xl overflow-hidden border border-outline-variant/5">
+<div class="grid grid-cols-1 lg:grid-cols-2">
+<div class="p-12 lg:p-20">
+<h2 class="text-4xl md:text-5xl font-headline font-bold text-white mb-8 tracking-tight">Preserve Your <br/><span class="text-primary">Estate's Comfort.</span></h2>
+<div class="space-y-8 mb-12">
+<div class="flex items-center gap-6"><span class="material-symbols-outlined text-primary" data-icon="call">call</span><span class="text-2xl font-headline font-bold text-white tracking-tight">(502) 957-6789</span></div>
+<div class="flex items-center gap-6"><span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span><span class="text-on-surface-variant">3408 Burkland Blvd, Shepherdsville, KY 40165</span></div>
+<div class="flex items-center gap-6"><span class="material-symbols-outlined text-primary" data-icon="home">home</span><span class="text-on-surface-variant">Open 24 Hours | Elite Response</span></div>
+</div>
+<button onclick="openModal('contact-modal')" class="arctic-gradient text-on-primary-container w-full py-5 rounded-full font-label font-bold uppercase tracking-widest active:scale-95 duration-200">
+Request Professional Consultation
+</button>
+</div>
+<div class="relative min-h-[400px] lg:min-h-full">
+<img alt="High-End HVAC Installation" class="absolute inset-0 w-full h-full object-cover grayscale opacity-60 mix-blend-screen polar-glow" src="/images/perfect_air_cta.png"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-transparent to-transparent"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="bg-[#030e20] w-full border-t border-white/5">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 py-16 gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="text-lg font-black text-white uppercase font-headline">FOUR SEASONS HVAC</div>
+<p class="text-slate-500 font-['Manrope'] text-sm uppercase tracking-widest text-center md:text-left">© 2024 Four Seasons HVAC. All Rights Reserved.</p>
+</div>
+<div class="text-slate-500 font-label text-[10px] tracking-[0.4em] uppercase">SHEPHERDSVILLE • BULLITT COUNTY • KENTUCKY</div>
+</div>
+</footer>
+
+<!-- Contact Modal -->
+<div id="contact-modal" class="modal fixed inset-0 z-[100] items-center justify-center p-4">
+    <div class="absolute inset-0 bg-surface/80 backdrop-blur-md" onclick="closeModal('contact-modal')"></div>
+    <div class="relative w-full max-w-lg bg-surface-container-high rounded-xl p-8 border border-outline-variant/10 shadow-[0_0_40px_rgba(161,201,255,0.06)] relative z-10">
+        <button onclick="closeModal('contact-modal')" class="absolute top-4 right-4 text-on-surface-variant hover:text-white">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        <h3 class="text-3xl font-headline font-bold text-white mb-2">Technical Request</h3>
+        <p class="text-on-surface-variant text-sm mb-6">Dispatch a technical expert to your location for an accurate assessment.</p>
+        
+        <form id="contact-form" class="space-y-4 flex flex-col">
+            <input required type="text" name="name" placeholder="Full Name" class="input-ghost">
+            <input required type="email" name="email" placeholder="Email Address" class="input-ghost">
+            <input required type="tel" name="phone" placeholder="Phone Number" class="input-ghost">
+            <select required name="serviceType" class="input-ghost">
+                <option value="" disabled selected>Select Expertise Category</option>
+                <option value="Installation">System Installation</option>
+                <option value="Repair">Emergency Repair</option>
+                <option value="Diagnostics">Technical Diagnostics</option>
+                <option value="Maintenance">Preservation Maintenance</option>
+            </select>
+            <textarea required name="message" placeholder="Describe the mechanical issue or restoration needed..." rows="3" class="input-ghost resize-none"></textarea>
+            <div id="contact-msg" class="text-sm font-bold mt-2"></div>
+            <button type="submit" class="arctic-gradient text-on-primary-container w-full py-4 mt-6 rounded-full font-label font-bold uppercase tracking-widest active:scale-95 duration-200">
+                Dispatch Request
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Booking Modal -->
+<div id="booking-modal" class="modal fixed inset-0 z-[100] items-center justify-center p-4">
+    <div class="absolute inset-0 bg-surface/80 backdrop-blur-md" onclick="closeModal('booking-modal')"></div>
+    <div class="relative w-full max-w-lg bg-surface-container-high rounded-xl p-8 border border-outline-variant/10 shadow-[0_0_40px_rgba(161,201,255,0.06)] relative z-10">
+        <button onclick="closeModal('booking-modal')" class="absolute top-4 right-4 text-on-surface-variant hover:text-white">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        <h3 class="text-3xl font-headline font-bold text-white mb-2">Book Professional</h3>
+        <p class="text-on-surface-variant text-sm mb-6">Guarantee your appointment with Mark's elite technician team.</p>
+        
+        <form id="booking-form" class="space-y-4 flex flex-col">
+            <div class="grid grid-cols-2 gap-4">
+                <input required type="text" name="name" placeholder="Full Name" class="input-ghost col-span-2">
+                <input required type="email" name="email" placeholder="Email Address" class="input-ghost">
+                <input required type="tel" name="phone" placeholder="Phone Number" class="input-ghost">
+            </div>
+            <select required name="serviceType" class="input-ghost">
+                <option value="" disabled selected>Select Service Excellence</option>
+                <option value="Installation">Elite System Install</option>
+                <option value="Repair">Precision Restoration</option>
+                <option value="Maintenance">Calibration & Optimization</option>
+            </select>
+            <div class="grid grid-cols-2 gap-4">
+                <input required type="date" name="preferredDate" class="input-ghost">
+                <input required type="time" name="preferredTime" class="input-ghost">
+            </div>
+            <textarea name="notes" placeholder="Special Instructions for our Specialists" rows="2" class="input-ghost resize-none"></textarea>
+            <div id="booking-msg" class="text-sm font-bold mt-2"></div>
+            <button type="submit" class="arctic-gradient text-on-primary-container w-full py-4 mt-6 rounded-full font-label font-bold uppercase tracking-widest active:scale-95 duration-200">
+                Confirm Service
+            </button>
+        </form>
+    </div>
+</div>
+
+<script src="/webgl.js"></script>
+<script src="/main.js"></script>
+</body></html>
